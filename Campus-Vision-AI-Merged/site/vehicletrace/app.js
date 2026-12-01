@@ -288,7 +288,7 @@ function renderTrackCards(container, tracks, emptyMessage = 'No vehicle tracks w
 
 async function blobFromCanvas(canvas) {
   return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not capture a camera frame.')), 'image/jpeg', 0.76);
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not capture a camera frame.')), 'image/jpeg', 0.62);
   });
 }
 
@@ -375,7 +375,9 @@ async function processLiveFrame(run) {
       next(300);
       return;
     }
-    const scale = Math.min(1, 640 / liveVideo.videoWidth);
+    // Smaller frames upload, decode and run through YOLO faster; 512px still
+    // detects cars and buses at campus camera distance.
+    const scale = Math.min(1, 512 / liveVideo.videoWidth);
     const width = Math.max(1, Math.round(liveVideo.videoWidth * scale));
     const height = Math.max(1, Math.round(liveVideo.videoHeight * scale));
     const canvas = document.createElement('canvas');

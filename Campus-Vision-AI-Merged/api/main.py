@@ -287,6 +287,7 @@ def analyze_live_frame(session_id: str, frame: UploadFile = File(...)) -> dict[s
                 persist=True,
                 tracker="bytetrack.yaml",
                 classes=sorted(VEHICLE_CLASSES),
+                imgsz=512,
                 verbose=False,
             )[0]
             boxes = result.boxes

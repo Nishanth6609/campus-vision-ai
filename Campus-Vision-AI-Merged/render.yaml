@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     rootDir: Campus-Vision-AI-Merged
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt && python -c "from ultralytics import YOLO; YOLO('yolo26n.pt')"
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
