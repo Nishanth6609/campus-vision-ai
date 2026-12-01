@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08120f" />
+  <meta name="theme-color" content="#08120f" />
   <title>Campus Vision AI — Campus operations intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=midnight-20261130b" />
+  <link rel="stylesheet" href="styles.css?v=judge-walkthrough-20261130" />
 </head>
 <body>
   <div class="app-shell">
@@ -21,9 +21,11 @@
         <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Operations overview<span class="nav-pill">POC</span></a>
         <a class="nav-item" href="#cameras"><span class="nav-icon">▧</span>Camera network<span class="nav-count">12</span></a>
         <a class="nav-item" href="#tracks"><span class="nav-icon">⌁</span>Track review</a>
+        <a class="nav-item" href="#visionLab"><span class="nav-icon">◉</span>Video AI lab</a>
         <a class="nav-item" href="#response"><span class="nav-icon">⌖</span>Response queue</a>
         <a class="nav-item" href="#events"><span class="nav-icon">◷</span>Event timeline<span class="nav-count">4</span></a>
         <a class="nav-item" href="#query"><span class="nav-icon">⌕</span>Ask Campus Vision</a>
+        <a class="nav-item" href="#how-it-works"><span class="nav-icon">ⓘ</span>How it works</a>
         <a class="nav-item" href="#architecture"><span class="nav-icon">⌘</span>Architecture</a>
       </nav>
       <div class="nav-label systems-label">SYSTEMS</div>
@@ -34,7 +36,20 @@
     <main class="main-content" id="overview">
       <header class="topbar"><div class="breadcrumbs">North Campus <span>/</span> <b>Operations overview</b></div><div class="top-actions"><span class="date-label">POC SCENARIO · 30 NOV 2026</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="help-button">?</button></div></header>
       <div class="page-wrap">
-        <section class="page-heading"><div class="heading-copy"><div class="eyebrow"><span class="live-dot"></span> CAMPUS PULSE <span class="eyebrow-sep">·</span> SIMULATED DATA</div><h1>Campus operations overview<span class="wave">✳</span></h1><p class="subtitle">A calm, connected view of what’s happening across campus.</p><div class="heading-chips"><span><i class="chip-dot"></i> <b id="healthyChip">10</b> feeds healthy</span><span><i class="chip-track">⌁</i> <b id="trackChip">24</b> anonymous tracks</span></div></div><div class="heading-visual"><div class="visual-caption"><span class="visual-pulse"></span> FEED AVAILABILITY <b id="coverageValue">94%</b></div><img src="assets/campus-orbit.svg" alt="Illustrated campus camera network and connected anonymous track" /></div><button class="export-btn" id="exportBtn">↧ <span>Export snapshot</span></button></section>
+        <section class="page-heading"><div class="heading-copy"><div class="eyebrow"><span class="live-dot"></span> CAMPUS PULSE <span class="eyebrow-sep">·</span> SIMULATED DATA</div><h1>Campus operations overview</h1><p class="subtitle">A focused proof of concept for camera resilience, anonymous review, and evidence-backed response.</p><div class="heading-chips"><span><i class="chip-dot"></i> <b id="healthyChip">10</b> feeds healthy</span><span><i class="chip-track">⌁</i> <b id="trackChip">24</b> anonymous tracks</span></div></div><div class="heading-visual"><div class="visual-caption"><span class="visual-pulse"></span> FEED AVAILABILITY <b id="coverageValue">94%</b></div><img src="assets/campus-orbit.svg" alt="Illustrated campus camera network and connected anonymous track" /></div><button class="export-btn" id="exportBtn">↧ <span>Export snapshot</span></button></section>
+
+        <section class="panel guide-panel" id="how-it-works" aria-labelledby="guideTitle">
+          <div class="guide-heading"><div><div class="panel-kicker">JUDGE WALKTHROUGH · ABOUT 60 SECONDS</div><h2 id="guideTitle">Follow one camera event end to end</h2><p>Start the resilience scenario, then inspect its track and event evidence.</p></div><button class="judge-run-btn" id="judgeDemoBtn">▶ Run the PoC walkthrough</button></div>
+          <div class="guide-grid">
+            <a class="guide-step" href="#scenario"><span class="guide-number">01</span><span><b>Stress a degraded feed</b><small>Trigger a 480p fallback and a simulated three-second gap. Feed health and track continuity remain separate.</small></span><i>→</i></a>
+            <a class="guide-step" href="#tracks"><span class="guide-number">02</span><span><b>Keep weak matches reviewable</b><small>See the 0.72 threshold, feature breakdown, and operator choice before a weak candidate is linked.</small></span><i>→</i></a>
+            <a class="guide-step" href="#response"><span class="guide-number">03</span><span><b>Close the response loop</b><small>Acknowledge or resolve an incident, then inspect the operator action in the audit timeline.</small></span><i>→</i></a>
+            <a class="guide-step" href="#query"><span class="guide-number">04</span><span><b>Ask for a sourced answer</b><small>Query the sample records and follow the evidence back to its camera, track, or event.</small></span><i>→</i></a>
+          </div>
+          <div class="guide-flow" aria-label="How the demo works"><span>Degraded feed</span><i>→</i><span>3-second buffer</span><i>→</i><span>Human-reviewed track</span><i>→</i><span>Audit + evidence</span></div>
+          <div class="judge-proof"><span class="judge-proof-mark">✓</span><p><b>What to verify:</b> CAM-07 changes state, T-204 is held through the gap and reacquired, and each transition appears in the event trail. <strong>This is deterministic sample-data behavior, not a measured live-camera result.</strong></p><a href="#events">View event evidence <i>→</i></a></div>
+          <p class="guide-boundary"><b>Prototype boundary:</b> feeds, locations, match scores, and incidents are simulated. No live campus cameras or vision model are connected.</p>
+        </section>
 
         <section class="metric-grid" aria-label="Campus metrics">
           <article class="metric-card"><div class="metric-top"><span>CAMERAS ONLINE</span><span class="metric-icon green">◉</span></div><div class="metric-value" id="onlineMetric">10<span class="metric-total"> / 12</span></div><div class="metric-foot"><span class="tiny-status"></span> <span id="attentionMetric">2 need attention</span> <span class="metric-arrow">↗</span></div></article>
@@ -43,22 +58,22 @@
           <article class="metric-card"><div class="metric-top"><span>NETWORK HEALTH</span><span class="metric-icon violet">⌁</span></div><div class="metric-value"><span id="healthMetric">94</span><span class="metric-total">%</span></div><div class="metric-foot"><span class="health-bar"><i id="healthBar"></i></span> <span id="healthLabel">Stable across campus</span></div></article>
         </section>
 
-        <section class="panel scenario-console" aria-labelledby="scenarioTitle"><div class="scenario-copy"><div class="panel-kicker">INTERACTIVE RESILIENCE LAB · SIMULATION</div><h2 id="scenarioTitle">Break a feed. Keep the story.</h2><p>Replay a mixed-quality stream, a short signal gap, and recovery. The anonymous track should stay continuous while camera health is reported separately.</p><div class="scenario-status" id="scenarioStatus" role="status"><span class="status-dot"></span> Ready · CAM-07 is degraded at 480p; CAM-11 is offline.</div></div><div class="scenario-actions"><button class="primary-action" id="runScenario">▶ Run resilience scenario</button><button class="secondary-action" id="degradeCamera">Apply 480p fallback</button><button class="secondary-action" id="simulateGap">Simulate 3-second gap</button><button class="secondary-action" id="recoverFeed">Restore CAM-07</button><button class="quiet-action" id="resetScenario">Reset demo</button></div></section>
+        <section class="panel scenario-console" id="scenario" aria-labelledby="scenarioTitle"><div class="scenario-copy"><div class="panel-kicker">INTERACTIVE RESILIENCE LAB · SIMULATION</div><h2 id="scenarioTitle">Break a feed. Keep the story.</h2><p>Replay a mixed-quality stream, a short signal gap, and recovery. The anonymous track should stay continuous while camera health is reported separately.</p><div class="scenario-status" id="scenarioStatus" role="status"><span class="status-dot"></span> Ready · CAM-07 is degraded at 480p; CAM-11 is offline.</div></div><div class="scenario-actions"><button class="primary-action" id="runScenario">▶ Run resilience scenario</button><button class="secondary-action" id="degradeCamera">Apply 480p fallback</button><button class="secondary-action" id="simulateGap">Simulate 3-second gap</button><button class="secondary-action" id="recoverFeed">Restore CAM-07</button><button class="secondary-action" id="showEvidenceBtn">See event evidence ↓</button><button class="quiet-action" id="resetScenario">Reset demo</button></div></section>
 
         <section class="content-grid">
-          <article class="panel map-panel"><div class="panel-head"><div><div class="panel-kicker">CAMPUS MAP</div><h2>North Campus <span class="muted">· 12 cameras</span></h2></div><button class="more-button" aria-label="Map options">···</button></div>
-            <div class="map-canvas"><div class="map-grid"></div><svg class="campus-map" viewBox="0 0 780 370" role="img" aria-label="Simplified campus map with camera locations">
+          <article class="panel map-panel"><div class="panel-head"><div><div class="panel-kicker">CAMPUS LOCATION REFERENCE</div><h2>Andhra University North Campus <span class="muted">· demo view</span></h2></div><a class="google-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=AU+North+Campus%2C+Andhra+University%2C+Visakhapatnam%2C+Andhra+Pradesh" target="_blank" rel="noopener noreferrer" aria-label="Open Andhra University North Campus in Google Maps">Open in Google Maps <span aria-hidden="true">↗</span></a></div>
+            <div class="map-canvas"><div class="map-grid"></div><div class="map-source-badge">ILLUSTRATIVE SCHEMATIC · NOT GEO-POSITIONED</div><svg class="campus-map" viewBox="0 0 780 370" role="img" aria-label="Illustrative campus schematic with simulated demo zones, not verified camera locations">
               <path class="path" d="M30 205 C130 190 150 155 235 175 S365 235 445 180 S580 115 750 130 M85 40 C105 110 120 150 145 220 S220 320 290 350 M430 20 C410 95 440 130 470 185 S520 260 570 350 M15 300 C160 270 210 250 300 260 S470 300 760 235"/>
               <path class="path path2" d="M35 85 C180 95 230 60 325 72 S500 95 730 55 M240 20 C230 105 270 160 300 215 S335 295 350 360"/>
-              <g class="building"><rect x="95" y="90" width="105" height="62" rx="8"/><text x="147" y="125">LIBRARY</text></g>
-              <g class="building"><rect x="300" y="115" width="118" height="75" rx="8"/><text x="359" y="156">STUDENT HUB</text></g>
-              <g class="building"><rect x="520" y="70" width="110" height="68" rx="8"/><text x="575" y="109">SCIENCE HALL</text></g>
-              <g class="building"><rect x="525" y="225" width="112" height="62" rx="8"/><text x="581" y="261">EAST GATE</text></g>
-              <g class="building"><rect x="185" y="235" width="100" height="60" rx="8"/><text x="235" y="270">QUAD</text></g>
-              <g class="green-space"><ellipse cx="420" cy="285" rx="68" ry="37"/><text x="420" y="289">GARDEN</text></g>
+              <g class="building"><rect x="95" y="90" width="105" height="62" rx="8"/><text x="147" y="125">ZONE A</text></g>
+              <g class="building"><rect x="300" y="115" width="118" height="75" rx="8"/><text x="359" y="156">ZONE B</text></g>
+              <g class="building"><rect x="520" y="70" width="110" height="68" rx="8"/><text x="575" y="109">ZONE C</text></g>
+              <g class="building"><rect x="525" y="225" width="112" height="62" rx="8"/><text x="581" y="261">ZONE D</text></g>
+              <g class="building"><rect x="185" y="235" width="100" height="60" rx="8"/><text x="235" y="270">ZONE E</text></g>
+              <g class="green-space"><ellipse cx="420" cy="285" rx="68" ry="37"/><text x="420" y="289">OPEN SPACE</text></g>
               <g class="cam online" data-camera="CAM-01" transform="translate(110 83)"><circle r="10"/><text x="15" y="4">01</text></g><g class="cam online" data-camera="CAM-03" transform="translate(220 165)"><circle r="10"/><text x="15" y="4">03</text></g><g class="cam online" data-camera="CAM-04" transform="translate(305 105)"><circle r="10"/><text x="15" y="4">04</text></g><g class="cam degraded" data-camera="CAM-07" transform="translate(475 130)"><circle r="10"/><text x="15" y="4">07</text></g><g class="cam online" data-camera="CAM-08" transform="translate(635 160)"><circle r="10"/><text x="15" y="4">08</text></g><g class="cam offline" data-camera="CAM-11" transform="translate(675 285)"><circle r="10"/><text x="15" y="4">11</text></g><g class="track-marker" transform="translate(315 218)"><circle r="7"/><text x="13" y="4">T-204</text></g><g class="track-marker" transform="translate(442 157)"><circle r="7"/><text x="13" y="4">T-204</text></g>
-            </svg><div class="map-legend"><span><i class="legend-dot good"></i>Online 10</span><span><i class="legend-dot warn"></i>Degraded 1</span><span><i class="legend-dot down"></i>Offline 1</span><span><i class="legend-dot track"></i>Anonymous track</span></div><button class="map-expand" aria-label="Expand map">⛶</button></div>
-            <div class="map-footer"><span><b>2</b> cameras need attention</span><button class="text-link" id="cameraLink">View camera health <span>→</span></button></div>
+            </svg><div class="map-legend"><span><i class="legend-dot good"></i>Demo online 10</span><span><i class="legend-dot warn"></i>Demo degraded 1</span><span><i class="legend-dot down"></i>Demo offline 1</span><span><i class="legend-dot track"></i>Sample track</span></div><button class="map-expand" aria-label="Focus the illustrative North Campus map">⛶</button></div>
+            <div class="map-footer"><span>Demo markers only; no physical camera positions are shown.</span><button class="text-link" id="cameraLink">View simulated feed status <span>→</span></button></div>
           </article>
 
           <article class="panel camera-panel" id="cameras"><div class="panel-head"><div><div class="panel-kicker">CAMERA HEALTH</div><h2>Network status</h2></div><div class="camera-actions"><button class="text-link" id="localCamBtn">◉ Use laptop cam</button><button class="text-link" id="allCameras">View all <span>→</span></button></div></div><div class="local-camera" id="localCamera" hidden><div class="local-video-wrap"><video id="localVideo" autoplay playsinline muted></video><span class="camera-live-badge"><i></i> LIVE · LOCAL</span></div><div class="local-camera-footer"><span><b>Laptop camera</b><small id="localCamStatus">Live preview is on this device only.</small></span><button id="stopLocalCam">Stop camera</button></div></div><div class="camera-list" id="cameraList">
@@ -67,6 +82,20 @@
             <div class="camera-row"><span class="camera-thumb thumb3"><i>▣</i></span><span class="camera-info"><b>East Gate</b><small>CAM-11 <span>·</span> No signal</small></span><span class="camera-state offline-state"><i></i>Offline</span></div>
             <div class="camera-row"><span class="camera-thumb thumb4"><i>▣</i></span><span class="camera-info"><b>Science Hall West</b><small>CAM-08 <span>·</span> 1080p</small></span><span class="camera-state online-state"><i></i>Online</span></div>
           </div><div class="resilience-note"><span class="resilience-icon">✳</span><span><b>Resilience mode active</b><small>Tracks persist through low quality and signal gaps.</small></span></div></article>
+        </section>
+
+        <section class="panel vision-lab" id="visionLab" aria-labelledby="visionLabTitle">
+          <div class="panel-head"><div><div class="panel-kicker">LIVE VIDEO INFERENCE · LOCAL API</div><h2 id="visionLabTitle">Analyze a video clip</h2></div><span class="beta-pill">YOLO · OPENCV</span></div>
+          <p class="panel-description">Upload a short campus clip. Person detections run through YOLO; choose ByteTrack for within-video IDs or BoT-SORT with ReID for appearance-assisted matching. Processing runs on the API machine.</p>
+          <form id="visionForm" class="vision-form">
+            <label class="vision-field vision-api-field">Inference API URL<input id="visionApiUrl" type="url" value="http://127.0.0.1:8000" placeholder="https://your-api.example.com" autocomplete="url"></label>
+            <label class="vision-field">Tracker<select id="visionTracker"><option value="bytetrack">ByteTrack · fast, no appearance model</option><option value="botsort-reid">BoT-SORT · YOLO26 ReID encoder</option></select></label>
+            <label class="vision-field vision-file-field">Video file<input id="visionVideo" type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,.m4v" required></label>
+            <button class="primary-action" id="analyzeVideoBtn" type="submit">Analyze clip</button>
+          </form>
+          <div class="vision-status" id="visionStatus" role="status">Choose a tracker and connect your inference API. Models download on first use.</div>
+          <div class="vision-results" id="visionResults" hidden aria-live="polite"></div>
+          <p class="privacy-footnote">Clip IDs are temporary and apply only to that upload. No face recognition or identity lookup is used. Use approved, consented demo footage.</p>
         </section>
 
         <section class="review-grid">
@@ -82,12 +111,12 @@
         </div><button class="load-events" id="loadEvents">View event history <span>→</span></button></article>
         <article class="panel query-panel" id="query"><div class="panel-head"><div><div class="panel-kicker">GROUNDED CAMPUS SEARCH</div><h2>Ask Campus Vision <span class="spark">✳</span></h2></div><span class="beta-pill">POC</span></div><p class="query-description">Ask about campus activity in plain language. Every answer links back to evidence.</p><form class="query-form" id="queryForm"><span class="query-icon">⌕</span><input id="queryInput" type="text" placeholder="e.g. Where was T-204 last seen?" autocomplete="off"/><button type="submit" aria-label="Search">→</button></form><div class="suggestions"><button class="suggestion">Where was T-204 last seen?</button><button class="suggestion">Show cameras needing attention</button><button class="suggestion">Which matches need review?</button><button class="suggestion">What is the help point status?</button></div><div class="answer-box" id="answerBox" aria-live="polite"><div class="answer-meta"><span class="answer-check">✓</span> GROUNDED ANSWER <span class="answer-time">demo records</span></div><p id="answerText">Try a question above. Answers use only the events and camera status visible in this demo.</p><div class="evidence" id="evidence"><span>⌑</span> Sources will appear here</div></div></article></section>
 
-        <section class="panel architecture-panel" id="architecture"><div class="architecture-heading"><div><div class="panel-kicker">END-TO-END ARCHITECTURE</div><h2>From camera health to a sourced answer</h2></div><span class="beta-pill">LOCAL POC · NO LIVE INFERENCE</span></div><div class="pipeline"><article><span class="pipeline-number">01</span><b>Ingest adapters</b><small>RTSP / ONVIF · timestamps · feed health</small></article><i>→</i><article><span class="pipeline-number">02</span><b>Quality & continuity</b><small>Resolution fallback · gap buffer · quality score</small></article><i>→</i><article><span class="pipeline-number">03</span><b>Track association</b><small>Anonymous token · time window · review threshold</small></article><i>→</i><article><span class="pipeline-number">04</span><b>Events & grounded query</b><small>Local event store · evidence references · no-match</small></article></div><p class="architecture-note">This browser POC runs a deterministic scenario engine over sample records. Production camera ingestion and visual inference require approved feeds, a validated model, access controls, retention policy, and a consented evaluation set.</p></section>
+        <section class="panel architecture-panel" id="architecture"><div class="architecture-heading"><div><div class="panel-kicker">END-TO-END ARCHITECTURE</div><h2>From camera health to a sourced answer</h2></div><span class="beta-pill">SAMPLE DATA + OPTIONAL VIDEO API</span></div><div class="pipeline"><article><span class="pipeline-number">01</span><b>Ingest adapters</b><small>RTSP / ONVIF · timestamps · feed health</small></article><i>→</i><article><span class="pipeline-number">02</span><b>Quality & continuity</b><small>Resolution fallback · gap buffer · quality score</small></article><i>→</i><article><span class="pipeline-number">03</span><b>Track association</b><small>Anonymous token · time window · review threshold</small></article><i>→</i><article><span class="pipeline-number">04</span><b>Events & grounded query</b><small>Local event store · evidence references · no-match</small></article></div><p class="architecture-note">This browser POC runs a deterministic scenario engine over sample records. Production camera ingestion and visual inference require approved feeds, a validated model, access controls, retention policy, and a consented evaluation set.</p></section>
         <footer><span>Campus Vision AI <span class="footer-dot">·</span> Campus operations intelligence</span><span>Proof of concept <span class="footer-dot">·</span> Data is simulated</span></footer>
       </div>
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=judge-walkthrough-20261130"></script>
 </body>
 </html>

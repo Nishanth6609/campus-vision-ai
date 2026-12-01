@@ -175,11 +175,10 @@ function renderMetrics() {
   document.querySelector('#healthMetric').textContent = health;
   document.querySelector('#healthBar').style.width = `${health}%`;
   document.querySelector('#healthLabel').textContent = health >= 90 ? 'Stable across campus' : 'Degraded feeds need review';
-  document.querySelector('.map-footer b').textContent = attention;
-  document.querySelector('.map-legend .good').nextSibling.textContent = `Online ${online}`;
-  document.querySelector('.map-legend .warn').nextSibling.textContent = `Degraded ${state.cameras.filter(camera => camera.state === 'Degraded').length}`;
-  document.querySelector('.map-legend .down').nextSibling.textContent = `Offline ${state.cameras.filter(camera => camera.state !== 'Online' && camera.state !== 'Degraded').length}`;
-  document.querySelector('.map-panel h2 .muted').textContent = `· ${state.cameras.length} cameras`;
+  document.querySelector('.map-legend .good').nextSibling.textContent = `Demo online ${online}`;
+  document.querySelector('.map-legend .warn').nextSibling.textContent = `Demo degraded ${state.cameras.filter(camera => camera.state === 'Degraded').length}`;
+  document.querySelector('.map-legend .down').nextSibling.textContent = `Demo offline ${state.cameras.filter(camera => camera.state !== 'Online' && camera.state !== 'Degraded').length}`;
+  document.querySelector('.map-panel h2 .muted').textContent = `· ${state.cameras.length} sample feeds`;
   document.querySelector('#systemHealth').classList.toggle('system-attention', attention > 0);
   document.querySelector('#systemHealth span:last-child').textContent = attention ? `${attention} feed${attention === 1 ? '' : 's'} need attention` : 'All demo feeds healthy';
   document.querySelectorAll('.cam[data-camera]').forEach(marker => {
@@ -453,6 +452,13 @@ document.querySelector('#degradeCamera').addEventListener('click', () => lowerQu
 document.querySelector('#simulateGap').addEventListener('click', () => simulateGap());
 document.querySelector('#recoverFeed').addEventListener('click', () => restoreFeed());
 document.querySelector('#runScenario').addEventListener('click', runResilienceScenario);
+document.querySelector('#judgeDemoBtn').addEventListener('click', () => {
+  document.querySelector('#scenario').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  runResilienceScenario();
+});
+document.querySelector('#showEvidenceBtn').addEventListener('click', () => {
+  document.querySelector('#events').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 document.querySelector('#resetScenario').addEventListener('click', () => restoreSeedState());
 document.querySelector('#queryForm').addEventListener('submit', event => { event.preventDefault(); ask(document.querySelector('#queryInput').value); });
 document.querySelectorAll('.suggestion').forEach(button => button.addEventListener('click', () => {
@@ -616,6 +622,82 @@ document.querySelectorAll('nav .nav-item').forEach(link => link.addEventListener
 document.querySelector('[href="#overview"]').addEventListener('click', event => {
   event.preventDefault();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const visionForm = document.querySelector('#visionForm');
+const visionApiUrl = document.querySelector('#visionApiUrl');
+const visionStatus = document.querySelector('#visionStatus');
+const visionResults = document.querySelector('#visionResults');
+const savedVisionApi = localStorage.getItem('campusVisionApiUrl');
+if (savedVisionApi) visionApiUrl.value = savedVisionApi;
+
+function showVisionStatus(message, stateName = '') {
+  visionStatus.textContent = message;
+  visionStatus.className = `vision-status${stateName ? ` ${stateName}` : ''}`;
+}
+
+function renderVisionResults(data) {
+  visionResults.replaceChildren();
+  visionResults.hidden = false;
+  const summary = document.createElement('p');
+  summary.className = 'vision-summary';
+  summary.textContent = `${data.filename}: ${data.unique_clip_tracks} temporary track${data.unique_clip_tracks === 1 ? '' : 's'} across ${data.frames_processed} frames · ${data.tracker} · ${data.model}`;
+  visionResults.append(summary);
+
+  const table = document.createElement('table');
+  table.className = 'vision-table';
+  table.innerHTML = '<thead><tr><th>Clip track</th><th>Frames seen</th><th>Avg. confidence</th></tr></thead>';
+  const body = document.createElement('tbody');
+  (data.tracks || []).slice(0, 30).forEach(track => {
+    const row = document.createElement('tr');
+    [String(track.track_id), String(track.frames_seen), `${Math.round(track.average_confidence * 100)}%`].forEach(value => {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    });
+    body.append(row);
+  });
+  table.append(body);
+  visionResults.append(table);
+
+  const note = document.createElement('p');
+  note.className = 'privacy-footnote';
+  note.textContent = data.privacy_note || 'Track IDs apply only to this clip.';
+  visionResults.append(note);
+}
+
+visionForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const file = document.querySelector('#visionVideo').files[0];
+  if (!file) { showVisionStatus('Choose a video clip first.', 'warning'); return; }
+  let baseUrl;
+  try {
+    baseUrl = new URL(visionApiUrl.value.trim());
+    if (!['http:', 'https:'].includes(baseUrl.protocol)) throw new Error('protocol');
+  } catch {
+    showVisionStatus('Enter a valid HTTP or HTTPS inference API URL.', 'warning');
+    return;
+  }
+  localStorage.setItem('campusVisionApiUrl', baseUrl.origin + baseUrl.pathname.replace(/\/$/, ''));
+  const apiBase = baseUrl.toString().replace(/\/$/, '');
+  const button = document.querySelector('#analyzeVideoBtn');
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('tracker', document.querySelector('#visionTracker').value);
+  button.disabled = true;
+  visionResults.hidden = true;
+  showVisionStatus('Uploading clip and running inference. The first run may download model weights.', 'loading');
+  try {
+    const response = await fetch(`${apiBase}/api/analyze`, { method: 'POST', body: formData });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || `Inference API returned ${response.status}.`);
+    renderVisionResults(data);
+    showVisionStatus('Analysis complete. Track IDs are temporary and clip-local.', 'success');
+  } catch (error) {
+    showVisionStatus(`Could not analyze this clip: ${error.message}. Start the API and check its URL/CORS settings.`, 'warning');
+  } finally {
+    button.disabled = false;
+  }
 });
 
 renderAll();

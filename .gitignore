@@ -2,3 +2,10 @@
 Thumbs.db
 .DS_Store
 node_modules/
+.netlify/
+.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.onnx
+runs/
